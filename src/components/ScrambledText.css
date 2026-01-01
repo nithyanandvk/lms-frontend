@@ -1,0 +1,11 @@
+.scrambled-text {
+  display: inline-block;
+  color: inherit;
+}
+
+.scrambled-text span {
+  display: inline-block;
+  position: relative;
+  color: inherit;
+}
+

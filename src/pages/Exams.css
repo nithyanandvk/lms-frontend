@@ -1,0 +1,476 @@
+.exams-page {
+  min-height: 100vh;
+  background-color: #000000;
+  padding: 2rem;
+}
+
+.exams-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.exams-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.exams-header > div:first-child {
+  text-align: center;
+  flex: 1;
+}
+
+.exams-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exams-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filter-button {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+}
+
+.filter-button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.filter-button.active {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}
+
+.exams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.exam-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.exam-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.exam-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.exam-card:hover .exam-image {
+  transform: scale(1.05);
+}
+
+.exam-mode-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  backdrop-filter: blur(10px);
+}
+
+.exam-mode-badge.mandatory {
+  background-color: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+}
+
+.exam-mode-badge.practice {
+  background-color: rgba(34, 197, 94, 0.9);
+  color: #ffffff;
+}
+
+.exam-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.exam-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.exam-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.exam-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.exam-icon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.exam-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 90px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.exam-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+.score-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.percentage {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.percentage.pass {
+  color: #22c55e;
+}
+
+.percentage.fail {
+  color: #ef4444;
+}
+
+.no-exams {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.125rem;
+}
+
+/* Search Container */
+.search-container {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.search-box {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 3rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* History List Styles */
+.history-list {
+  width: 100%;
+}
+
+.history-table {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.history-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-header-cell {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.history-cell {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+}
+
+.history-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.history-score {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.history-percentage {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.history-percentage.pass {
+  color: #22c55e;
+}
+
+.history-percentage.fail {
+  color: #ef4444;
+}
+
+.history-time {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+/* Responsive History */
+@media (max-width: 768px) {
+  .history-header,
+  .history-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .history-header-cell {
+    display: none;
+  }
+
+  .history-cell {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .history-cell:last-child {
+    border-bottom: none;
+  }
+
+  .history-cell::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    margin-right: 0.5rem;
+    min-width: 140px;
+    display: inline-block;
+  }
+}
+
+.exam-button {
+  padding: 0.875rem 1.5rem;
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+  width: 100%;
+}
+
+.exam-button:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.exam-button:active {
+  transform: translateY(0);
+}
+
+.exam-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.exam-button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .exams-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .exams-page {
+    padding: 1.5rem;
+  }
+
+  .exams-title {
+    font-size: 2rem;
+  }
+
+  .exams-subtitle {
+    font-size: 1rem;
+  }
+
+  .exams-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .exam-content {
+    padding: 1.25rem;
+  }
+
+  .exam-name {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .exams-page {
+    padding: 1rem;
+  }
+
+  .exams-header {
+    margin-bottom: 2rem;
+  }
+
+  .exams-title {
+    font-size: 1.75rem;
+  }
+
+  .exams-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .exam-image-container {
+    height: 180px;
+  }
+
+  .exam-label {
+    min-width: 80px;
+    font-size: 0.8rem;
+  }
+
+  .exam-value {
+    font-size: 0.8rem;
+  }
+}
+
